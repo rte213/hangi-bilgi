@@ -19,9 +19,16 @@ jobs:
       - run: mkdir -p www && cp index.html www/ && cp manifest.webmanifest www/ && cp sw.js www/
       - run: npx cap add android
       - run: npx cap sync android
-      - name: Build debug APK
-        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Build APK and AAB
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug bundleRelease
+      - name: Build debug APK (artifact)
+        run: echo APK build completed
       - uses: actions/upload-artifact@v4
         with:
           name: hangi-bilgi-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hangi-bilgi-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
