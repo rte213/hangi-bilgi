@@ -41,7 +41,20 @@ input{width:100%;padding:12px;border-radius:12px;background:#101622;border:1px s
 .muted{font-size:12px;color:var(--muted)}.big-number{font-size:34px;font-weight:900;color:var(--gold)}
 footer{text-align:center;color:#68758d;font-size:11px;padding:25px 0}
 @media(min-width:600px){main{padding:12px 24px}.hero{padding:28px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style>
+
+.video-tabs{display:flex;gap:9px;margin:18px 0 12px}
+.video-tab{flex:1;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--muted);font-weight:800}
+.video-tab.active{background:#293653;border-color:var(--blue);color:white}
+.video-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+.video-card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:12px;margin:12px 0;overflow:hidden}
+.video-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#090c12;display:block}
+.video-title{font-size:16px;font-weight:800;margin:10px 0 5px}
+.video-meta{font-size:11px;color:var(--muted)}
+.video-poll{border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+.video-poll button{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid #425477;border-radius:12px;background:#26334d;color:white}
+.video-poll button:disabled{opacity:.65}
+.video-player{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:10px;background:#090c12}
+\n</style>
 </head>
 <body>
 <div class="app">
@@ -83,8 +96,19 @@ footer{text-align:center;color:#68758d;font-size:11px;padding:25px 0}
 </section>
 
 <section class="view" id="videos">
- <div class="eyebrow">Hangi Bilgi video alanı</div><h1>Video Merkezi</h1><p>YouTube video bağlantını ekleyerek burada izleyebilirsin.</p>
- <div class="card"><label for="videoUrl">YouTube video bağlantısı</label><input id="videoUrl" placeholder="https://www.youtube.com/watch?v=..."><button class="primary" onclick="loadVideo()">Videoyu aç</button><div id="videoArea"></div><p class="muted">Not: Video bağlantısı girildiğinde oynatıcı bu ekranda görünür.</p></div>
+ <div class="eyebrow">Hangi Bilgi · YouTube</div>
+ <h1>Video Merkezi</h1>
+ <p>Kanalına yüklediğin videolar burada otomatik görünür.</p>
+ <div class="video-tabs">
+  <button id="tabShorts" class="video-tab active" onclick="setVideoTab('shorts')">▶ Shorts</button>
+  <button id="tabVideos" class="video-tab" onclick="setVideoTab('videos')">▣ Videolar</button>
+ </div>
+ <div class="video-toolbar">
+  <span id="videoCount" class="muted">Videolar yükleniyor...</span>
+  <button class="secondary" onclick="loadChannelVideos(true)">↻ Yenile</button>
+ </div>
+ <div id="videoFeed"><div class="card muted">Kanal videoları yükleniyor...</div></div>
+ <p class="muted">Kısa video sınıflandırması süreye dayanır; YouTube'un resmi Shorts etiketi değildir. Oyların şu an yalnızca bu cihazda saklanır.</p>
 </section>
 
 <section class="view" id="profile">
@@ -115,7 +139,7 @@ footer{text-align:center;color:#68758d;font-size:11px;padding:25px 0}
 const state=JSON.parse(localStorage.getItem('hb_state')||'{"points":0,"correct":0,"votes":0,"daily":false}');
 function save(){localStorage.setItem('hb_state',JSON.stringify(state));refresh()}
 function refresh(){document.getElementById('points').textContent=state.points;document.getElementById('profilePoints').textContent=state.points;document.getElementById('quizCount').textContent=state.correct;document.getElementById('voteCount').textContent=state.votes}
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});refresh()}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});refresh();if(id==='videos')loadChannelVideos()}
 async function vote(v){state.votes++;state.points+=2;save();document.getElementById('voteResult').textContent='Seçimin: '+v+'. Katıldığın için +2 puan!';if(window.hbOnlineVote){const ok=await window.hbOnlineVote(v);if(ok)document.getElementById('voteResult').textContent+=' Çevrimiçi oyun da kaydedildi.';}}
 const questions=[
  {q:"Dünya'nın en büyük okyanusu hangisidir?",a:["Atlas Okyanusu","Hint Okyanusu","Pasifik Okyanusu","Arktik Okyanusu"],c:2},
@@ -130,6 +154,166 @@ function answer(i,btn){if(answered)return;answered=true;let q=questions[qi];docu
 function nextQuestion(){if(qi===questions.length-1){qi=0;show('profile');return}qi++;renderQ()}
 function earnDaily(){let el=document.getElementById('dailyFeedback');if(state.daily){el.textContent='Bugünün puanını zaten aldın.';return}state.daily=true;state.points+=5;save();el.textContent='+5 puan kazandın!'}
 function loadVideo(){let raw=document.getElementById('videoUrl').value.trim();let id='';try{let u=new URL(raw);if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);else id=u.searchParams.get('v')||'';if(!id&&u.pathname.includes('/embed/'))id=u.pathname.split('/embed/')[1]}catch(e){}let area=document.getElementById('videoArea');if(!id){area.innerHTML='<p class="muted">Geçerli bir YouTube bağlantısı gir.</p>';return}area.innerHTML='<iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="Hangi Bilgi videosu" allowfullscreen loading="lazy"></iframe>'}
+
+const HB_VIDEO_API='https://hangi-bilgi-api.zula89625.workers.dev/videos';
+let hbVideos=[];
+let hbVideoTab='shorts';
+let hbVideosLoaded=false;
+
+function setVideoTab(tab){
+ hbVideoTab=tab;
+ document.getElementById('tabShorts').classList.toggle('active',tab==='shorts');
+ document.getElementById('tabVideos').classList.toggle('active',tab==='videos');
+ renderVideoFeed();
+}
+
+async function loadChannelVideos(force=false){
+ const feed=document.getElementById('videoFeed');
+ if(hbVideosLoaded&&!force){renderVideoFeed();return}
+ feed.textContent='YouTube kanal videoları yükleniyor...';
+ document.getElementById('videoCount').textContent='Bağlanıyor...';
+ try{
+  const response=await fetch(HB_VIDEO_API,{cache:'no-store'});
+  if(!response.ok)throw new Error('Sunucu yanıtı: '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.videos))throw new Error('Video listesi alınamadı.');
+  hbVideos=data.videos;
+  hbVideosLoaded=true;
+  renderVideoFeed();
+ }catch(error){
+  feed.textContent='';
+  const msg=document.createElement('p');
+  msg.className='muted';
+  msg.textContent='Videolar yüklenemedi. İnternet bağlantını kontrol edip Yenile düğmesine bas.';
+  feed.appendChild(msg);
+  document.getElementById('videoCount').textContent='Bağlantı hatası';
+ }
+}
+
+function parseVideoPoll(description){
+ const lines=(description||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ let a='',b='',question='';
+ for(const line of lines){
+  const q=line.match(/^ANKET_SORU\s*:\s*(.+)$/i);
+  if(q)question=q[1].trim();
+  const ma=line.match(/^(?:🅰️|🅰|A\s*[-:—.)])\s*(.+)$/i);
+  const mb=line.match(/^(?:🅱️|🅱|B\s*[-:—.)])\s*(.+)$/i);
+  if(ma)a=ma[1].trim();
+  if(mb)b=mb[1].trim();
+ }
+ return {a,b,question:question||'Sen olsan ne yapardın?'};
+}
+
+function renderVideoFeed(){
+ const feed=document.getElementById('videoFeed');
+ feed.textContent='';
+ const list=hbVideos.filter(v=>hbVideoTab==='shorts'?(v.type==='shorts_candidate'||Number(v.durationSeconds)<=180):(v.type==='video'||Number(v.durationSeconds)>180));
+ document.getElementById('videoCount').textContent=list.length+' video';
+ if(!list.length){
+  const empty=document.createElement('div');
+  empty.className='card muted';
+  empty.textContent=hbVideoTab==='shorts'?'Henüz kısa video bulunamadı.':'Henüz uzun video bulunamadı.';
+  feed.appendChild(empty);
+  return;
+ }
+ list.forEach(video=>{
+  const card=document.createElement('article');
+  card.className='video-card';
+
+  const img=document.createElement('img');
+  img.className='video-thumb';
+  img.src=video.thumbnail||'';
+  img.alt=video.title||'YouTube videosu';
+  img.loading='lazy';
+  card.appendChild(img);
+
+  const title=document.createElement('div');
+  title.className='video-title';
+  title.textContent=video.title||'Başlıksız video';
+  card.appendChild(title);
+
+  const meta=document.createElement('div');
+  meta.className='video-meta';
+  meta.textContent=(video.publishedAt?new Date(video.publishedAt).toLocaleDateString('tr-TR'):'')+' · '+(video.durationSeconds||0)+' saniye';
+  card.appendChild(meta);
+
+  const play=document.createElement('button');
+  play.className='primary';
+  play.textContent='▶ Videoyu izle';
+  play.addEventListener('click',()=>{
+   let frame=card.querySelector('iframe');
+   if(!frame){
+    frame=document.createElement('iframe');
+    frame.className='video-player';
+    frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.id);
+    frame.title=video.title||'Hangi Bilgi videosu';
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen=true;
+    frame.loading='lazy';
+    card.insertBefore(frame,play);
+   }
+   play.textContent='Video açıldı';
+  });
+  card.appendChild(play);
+
+  const poll=parseVideoPoll(video.description);
+  if(poll.a&&poll.b){
+   const area=document.createElement('div');
+   area.className='video-poll';
+   const heading=document.createElement('b');
+   heading.textContent='🗳️ '+poll.question;
+   area.appendChild(heading);
+
+   
+    const saved=localStorage.getItem('hb_video_vote_'+video.id);
+    const status=document.createElement('p');
+    status.className='muted';
+    status.textContent=saved?'Bu cihazdaki seçimin: '+saved:'Oylar yükleniyor...';
+    area.appendChild(status);
+
+    const choices=[];
+    [['A',poll.a],['B',poll.b]].forEach(([letter,label])=>{
+      const btn=document.createElement('button');
+      btn.textContent=letter+' — '+label;
+      btn.disabled=!!saved;
+      btn.addEventListener('click',async()=>{
+        if(!window.hbCastVideoVote){
+          status.textContent='Oy sistemi henüz hazır değil.';
+          return;
+        }
+        choices.forEach(x=>x.disabled=true);
+        status.textContent='Oyun gönderiliyor...';
+        const result=await window.hbCastVideoVote(video.id,letter);
+        if(result.success){
+          localStorage.setItem('hb_video_vote_'+video.id,letter);
+          status.textContent='Oyun kaydedildi! A: '+result.A+' · B: '+result.B;
+        }else{
+          status.textContent=result.error||'Oy gönderilemedi.';
+          if(result.A!==undefined)status.textContent+=' A: '+result.A+' · B: '+result.B;
+          if(!String(result.error||'').includes('zaten')){
+            choices.forEach(x=>x.disabled=false);
+          }
+        }
+      });
+      choices.push(btn);
+      area.appendChild(btn);
+    });
+
+    if(window.hbGetVideoPoll){
+      window.hbGetVideoPoll(video.id).then(data=>{
+        if(data && typeof data.A==='number'){
+          status.textContent=(saved?'Bu cihazdaki seçimin: '+saved+' · ':'')+
+            'Toplam oylar — A: '+data.A+' · B: '+data.B;
+        }
+      });
+    }
+    card.appendChild(area);
+
+  }
+  feed.appendChild(card);
+ });
+}
+
 function resetProgress(){if(confirm('Puan ve ilerleme sıfırlansın mı?')){state.points=0;state.correct=0;state.votes=0;state.daily=false;save();}}
 renderQ();refresh();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
@@ -178,6 +362,26 @@ window.hbOnlineVote=async(choice)=>{
  if(!db||!auth?.currentUser){status('Çevrimiçi oy vermek için giriş yapmalısın.');return false;}
  try{const r=doc(db,'polls','son-vagon');const s=await getDoc(r);if(!s.exists())await setDoc(r,{A:0,B:0});await updateDoc(r,{[choice]:increment(1)});return true;}
  catch(e){status('Oy gönderilemedi: '+e.message);return false;}
+};
+
+window.hbGetVideoPoll=async(videoId)=>{
+  try{
+    const r=await fetch('https://hangi-bilgi-api.zula89625.workers.dev/polls?videoId='+encodeURIComponent(videoId),{cache:'no-store'});
+    return await r.json();
+  }catch(e){return null;}
+};
+
+window.hbCastVideoVote=async(videoId,choice)=>{
+  if(!auth?.currentUser)return {error:'Oy vermek için önce hesabına giriş yapmalısın.'};
+  try{
+    const token=await auth.currentUser.getIdToken();
+    const r=await fetch('https://hangi-bilgi-api.zula89625.workers.dev/vote',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+      body:JSON.stringify({videoId,choice})
+    });
+    return await r.json();
+  }catch(e){return {error:'Bağlantı hatası: '+e.message};}
 };
 </script>
 
