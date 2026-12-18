@@ -1,7 +1,7 @@
 {
   "appId": "com.hangibilgi.app",
-  "appName": "HANGİ BİLGİ",
-  "webDir": ".",
+  "appName": "HANG\u0130 B\u0130LG\u0130",
+  "webDir": "www",
   "server": {
     "androidScheme": "https"
   }
