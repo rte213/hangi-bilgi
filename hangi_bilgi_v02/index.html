@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131d">
+<meta name="description" content="Hangi Bilgi — keşfet, öğren, karar ver ve yarış.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>HANGİ BİLGİ</title>
+<style>
+:root{--bg:#0c0f17;--panel:#151a27;--panel2:#1b2232;--text:#f4f6fb;--muted:#9ba6ba;--line:#293247;--blue:#6c8cff;--cyan:#45d5d0;--gold:#ffc86b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#25345b 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:92px}
+header{padding:22px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#6d8cff,#4c50c8);display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 24px #526bff44}
+.brand b{letter-spacing:1.4px;font-size:17px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.6px}
+.points{background:#20283a;border:1px solid #35415b;padding:8px 12px;border-radius:30px;font-weight:700;color:var(--gold)}
+main{padding:8px 16px}.view{display:none}.view.active{display:block}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+h1{font-size:29px;line-height:1.12;margin:7px 0 9px}h2{font-size:20px;margin:22px 0 12px}p{color:var(--muted);margin:6px 0}
+.hero{background:linear-gradient(135deg,#202d50,#24204b 58%,#183a4a);border:1px solid #39466a;border-radius:24px;padding:21px;position:relative;overflow:hidden;margin:8px 0 20px}
+.hero:after{content:"?";position:absolute;right:15px;top:-28px;font-size:170px;font-weight:900;color:#ffffff0b}
+.hero h1{max-width:390px}.hero p{max-width:340px;color:#c6d0e5}
+.primary,.secondary,.choice{border:0;border-radius:13px;padding:12px 16px;font-weight:750}
+.primary{background:linear-gradient(100deg,var(--blue),#7d67e9);color:white;margin-top:14px}
+.secondary{background:#273149;color:#dce5ff;border:1px solid #3a4867}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:15px}
+.tile .emoji{font-size:25px}.tile b{display:block;margin-top:8px}.tile p{font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-top:22px}.section-head h2{margin:0 0 11px}
+.card{margin:10px 0}.tag{display:inline-block;background:#293652;color:#b8c9ff;border-radius:30px;padding:4px 9px;font-size:10px;font-weight:800;letter-spacing:.7px}
+.story-title{font-size:18px;font-weight:800;margin:8px 0}.story-copy{white-space:pre-line;color:#c3ccdc}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.choice{flex:1;min-width:110px;background:#26334d;color:white;border:1px solid #425477}.choice:active,.primary:active{transform:scale(.98)}
+.option{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 14px;border-radius:13px;border:1px solid #35415a;background:#20283a;color:white}
+.option.correct{border-color:#35c99a;background:#12392f}.option.wrong{border-color:#e47777;background:#3b2028}
+.progress{height:7px;background:#293247;border-radius:9px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#111722ed;backdrop-filter:blur(16px);border-top:1px solid #293247;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.navinner{width:min(760px,100%);display:flex;justify-content:space-around;gap:3px}.navbtn{background:none;border:0;color:#8f9bb1;padding:7px 5px;border-radius:12px;font-size:10px;min-width:53px}.navbtn span{display:block;font-size:19px;margin-bottom:2px}.navbtn.active{color:#a9bcff;background:#27314a}
+input{width:100%;padding:12px;border-radius:12px;background:#101622;border:1px solid #34415b;color:white;margin:8px 0}
+.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#090c12}
+.muted{font-size:12px;color:var(--muted)}.big-number{font-size:34px;font-weight:900;color:var(--gold)}
+footer{text-align:center;color:#68758d;font-size:11px;padding:25px 0}
+@media(min-width:600px){main{padding:12px 24px}.hero{padding:28px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">H?</div><div><b>HANGİ BİLGİ</b><small>KEŞFET · ÖĞREN · KARAR VER</small></div></div>
+ <div class="points">⭐ <span id="points">0</span></div>
+</header>
+<main>
+<section class="view active" id="home">
+ <div class="hero"><div class="eyebrow">Bugün ne keşfedeceksin?</div><h1>Merak ettiğin her şey, tek yerde.</h1><p>Gizemli hikâyeleri keşfet, bilgini test et ve kararını ver.</p><button class="primary" onclick="show('stories')">Hikâyeleri keşfet →</button></div>
+ <div class="section-head"><h2>Keşfet</h2></div>
+ <div class="grid">
+  <div class="tile" onclick="show('quiz')"><div class="emoji">🧠</div><b>Bilgi Yarışması</b><p>Bilgini test et.</p></div>
+  <div class="tile" onclick="show('stories')"><div class="emoji">🌒</div><b>Gizemli Hikâyeler</b><p>Sonraki bölümü keşfet.</p></div>
+  <div class="tile" onclick="show('daily')"><div class="emoji">💡</div><b>Günün Bilgisi</b><p>Her gün yeni bir şey.</p></div>
+  <div class="tile" onclick="show('videos')"><div class="emoji">▶️</div><b>Video Merkezi</b><p>Kanal videoların.</p></div>
+ </div>
+ <div class="section-head"><h2>Bugünün seçkisi</h2><span class="tag">ÖNE ÇIKAN</span></div>
+ <div class="card"><span class="tag">GİZEM</span><div class="story-title">Son Vagon — Hikâyeye devam et</div><p>Gece yolculuğunda sıradaki kararı sen ver.</p><button class="secondary" onclick="show('stories')">Hikâyeye git</button></div>
+</section>
+
+<section class="view" id="stories">
+ <div class="eyebrow">Hikâye arşivi</div><h1>Gizemli Hikâyeler</h1><p>Seçimlerin hikâyenin yönünü belirlesin.</p>
+ <div class="card"><span class="tag">BÖLÜM 2 · GERİLİM</span><div class="story-title">Son Vagon</div>
+ <div class="story-copy">Gece 00.43. Son metro hareket etmek üzere. En arka vagonda yüzü görünmeyen biri oturuyor. Telefonuna yeni bir mesaj düşüyor:\n\n“Bir sonraki durakta inme.”\n\nTren yavaşlıyor. Kapılar açılmak üzere. Ne yapacaksın?</div>
+ <div class="actions"><button class="choice" onclick="vote('A')">A — Trenden in</button><button class="choice" onclick="vote('B')">B — Vagonda kal</button></div>
+ <p class="muted" id="voteResult">Seçimini yap; oyun içi puan kazan!</p><p class="muted" id="storyOnlineCounts">Çevrimiçi oylama kurulumu bekleniyor.</p></div>
+ <div class="card"><span class="tag">YAKINDA</span><div class="story-title">03:17’de Gelen Mesaj</div><p>Telefonun kapalıyken gelen bir bildirim…</p></div>
+</section>
+
+<section class="view" id="quiz">
+ <div class="eyebrow">Mini meydan okuma</div><h1>Bilgi Yarışması</h1><p>Doğru cevap başına 10 puan kazan.</p>
+ <div class="card"><div class="muted" id="qCount">SORU 1 / 5</div><div class="progress"><span id="qProgress"></span></div><h2 id="question">Dünya'nın en büyük okyanusu hangisidir?</h2><div id="answers"></div><p id="quizFeedback" class="muted">Bir cevap seç.</p><button class="primary" id="nextQ" style="display:none" onclick="nextQuestion()">Sonraki soru →</button></div>
+</section>
+
+<section class="view" id="daily">
+ <div class="eyebrow">Her gün yeni bir keşif</div><h1>Günün Bilgisi</h1>
+ <div class="card"><div style="font-size:40px">🪐</div><span class="tag">UZAY</span><div class="story-title">Venüs kendi ekseni etrafında çok yavaş döner.</div><p>Venüs'ün bir tam dönüşü, kendi yılı olan Güneş çevresindeki bir turundan daha uzun sürer.</p><p class="muted">Kaynak: NASA Solar System Exploration — Venus</p><button class="secondary" onclick="earnDaily()">Bilgiyi öğrendim +5 ⭐</button><p id="dailyFeedback" class="muted"></p></div>
+</section>
+
+<section class="view" id="videos">
+ <div class="eyebrow">Hangi Bilgi video alanı</div><h1>Video Merkezi</h1><p>YouTube video bağlantını ekleyerek burada izleyebilirsin.</p>
+ <div class="card"><label for="videoUrl">YouTube video bağlantısı</label><input id="videoUrl" placeholder="https://www.youtube.com/watch?v=..."><button class="primary" onclick="loadVideo()">Videoyu aç</button><div id="videoArea"></div><p class="muted">Not: Video bağlantısı girildiğinde oynatıcı bu ekranda görünür.</p></div>
+</section>
+
+<section class="view" id="profile">
+ <div class="eyebrow">Senin alanın</div><h1>Profilim</h1>
+ <div class="card"><div class="big-number" id="profilePoints">0</div><b>Toplam puanın</b><p>Bu cihazda saklanan yerel ilerleme.</p></div>
+ <div class="card"><span class="tag">HESAP</span><div class="story-title" id="accountTitle">Hesabına giriş yap</div>
+ <p id="accountStatus">Hesap açınca ilerlemeni cihazlar arasında eşitleyebilirsin.</p>
+ <input id="accountEmail" type="email" autocomplete="email" placeholder="E-posta adresin">
+ <input id="accountPassword" type="password" autocomplete="current-password" placeholder="Şifre (en az 6 karakter)">
+ <div class="actions"><button class="primary" onclick="window.hbSignUp()">Kayıt ol</button><button class="secondary" onclick="window.hbSignIn()">Giriş yap</button></div>
+ <button class="secondary" style="margin-top:10px" onclick="window.hbSignOut()">Çıkış yap</button>
+ <p class="muted" id="accountFeedback">Çevrimiçi hesap için Firebase kurulumu gerekir. Kurulum adımları README'de.</p></div>
+ <div class="card"><span class="tag">ÇEVRİMİÇİ OYLAMA</span><div class="story-title">Son Vagon — canlı sonuçlar</div><p id="onlineVoteCount">A ve B oyları sunucu bağlantısı bekliyor.</p><p class="muted">Çevrimiçi oylar Firebase Firestore üzerinden sayılır.</p></div>
+ <div class="grid"><div class="tile"><div class="emoji">🏆</div><b id="quizCount">0</b><p>Doğru cevap</p></div><div class="tile"><div class="emoji">🗳️</div><b id="voteCount">0</b><p>Hikâye seçimi</p></div></div>
+ <div class="card"><b>HANGİ BİLGİ</b><p>İlk sürüm · 0.1.0</p><p class="muted">Profil ve puanlar şimdilik yalnızca bu cihazda tutulur.</p><button class="secondary" onclick="resetProgress()">İlerlemeyi sıfırla</button></div>
+</section>
+<footer>HANGİ BİLGİ · Merak et. Keşfet. Öğren.</footer>
+</main>
+<nav><div class="navinner">
+ <button class="navbtn active" data-view="home" onclick="show('home')"><span>⌂</span>Ana Sayfa</button>
+ <button class="navbtn" data-view="stories" onclick="show('stories')"><span>🌒</span>Hikâyeler</button>
+ <button class="navbtn" data-view="quiz" onclick="show('quiz')"><span>🧠</span>Yarışma</button>
+ <button class="navbtn" data-view="videos" onclick="show('videos')"><span>▶</span>Videolar</button>
+ <button class="navbtn" data-view="profile" onclick="show('profile')"><span>◉</span>Profil</button>
+</div></nav>
+</div>
+<script>
+const state=JSON.parse(localStorage.getItem('hb_state')||'{"points":0,"correct":0,"votes":0,"daily":false}');
+function save(){localStorage.setItem('hb_state',JSON.stringify(state));refresh()}
+function refresh(){document.getElementById('points').textContent=state.points;document.getElementById('profilePoints').textContent=state.points;document.getElementById('quizCount').textContent=state.correct;document.getElementById('voteCount').textContent=state.votes}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});refresh()}
+async function vote(v){state.votes++;state.points+=2;save();document.getElementById('voteResult').textContent='Seçimin: '+v+'. Katıldığın için +2 puan!';if(window.hbOnlineVote){const ok=await window.hbOnlineVote(v);if(ok)document.getElementById('voteResult').textContent+=' Çevrimiçi oyun da kaydedildi.';}}
+const questions=[
+ {q:"Dünya'nın en büyük okyanusu hangisidir?",a:["Atlas Okyanusu","Hint Okyanusu","Pasifik Okyanusu","Arktik Okyanusu"],c:2},
+ {q:"Güneş Sistemi'nin en büyük gezegeni hangisidir?",a:["Dünya","Jüpiter","Mars","Venüs"],c:1},
+ {q:"Bir üçgenin iç açılarının toplamı kaç derecedir?",a:["90°","180°","270°","360°"],c:1},
+ {q:"Bitkiler fotosentez sırasında temel olarak hangi gazı alır?",a:["Oksijen","Azot","Karbondioksit","Helyum"],c:2},
+ {q:"Dünya'nın doğal uydusu hangisidir?",a:["Titan","Ay","Europa","Phobos"],c:1}
+];
+let qi=0,answered=false;
+function renderQ(){answered=false;let q=questions[qi];document.getElementById('qCount').textContent=`SORU ${qi+1} / ${questions.length}`;document.getElementById('qProgress').style.width=(qi/questions.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('quizFeedback').textContent='Bir cevap seç.';document.getElementById('nextQ').style.display='none';let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+' — '+a;b.onclick=()=>answer(i,b);box.appendChild(b)})}
+function answer(i,btn){if(answered)return;answered=true;let q=questions[qi];document.querySelectorAll('.option').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i===q.c){state.points+=10;state.correct++;document.getElementById('quizFeedback').textContent='Doğru cevap! +10 puan 🎉'}else{btn.classList.add('wrong');document.getElementById('quizFeedback').textContent='Bu kez olmadı. Doğru cevap yeşil renkle gösterildi.'}save();document.getElementById('nextQ').style.display='inline-block';document.getElementById('nextQ').textContent=qi===questions.length-1?'Yarışmayı bitir':'Sonraki soru →'}
+function nextQuestion(){if(qi===questions.length-1){qi=0;show('profile');return}qi++;renderQ()}
+function earnDaily(){let el=document.getElementById('dailyFeedback');if(state.daily){el.textContent='Bugünün puanını zaten aldın.';return}state.daily=true;state.points+=5;save();el.textContent='+5 puan kazandın!'}
+function loadVideo(){let raw=document.getElementById('videoUrl').value.trim();let id='';try{let u=new URL(raw);if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);else id=u.searchParams.get('v')||'';if(!id&&u.pathname.includes('/embed/'))id=u.pathname.split('/embed/')[1]}catch(e){}let area=document.getElementById('videoArea');if(!id){area.innerHTML='<p class="muted">Geçerli bir YouTube bağlantısı gir.</p>';return}area.innerHTML='<iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'" title="Hangi Bilgi videosu" allowfullscreen loading="lazy"></iframe>'}
+function resetProgress(){if(confirm('Puan ve ilerleme sıfırlansın mı?')){state.points=0;state.correct=0;state.votes=0;state.daily=false;save();}}
+renderQ();refresh();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+
+<script src="./firebase-config.js"></script>
+<script>
+/* Firebase ayarlarını firebase-config.js dosyasına eklemeden çevrimiçi hesap/oylama aktif olmaz. */
+window.HB_FIREBASE_CONFIG = window.HB_FIREBASE_CONFIG || null;
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, increment, onSnapshot, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+let auth=null, db=null, voteUnsub=null;
+const cfg=window.HB_FIREBASE_CONFIG;
+const status=(s)=>{const el=document.getElementById('accountFeedback');if(el)el.textContent=s};
+const configReady=cfg && cfg.apiKey && cfg.projectId && cfg.apiKey!=="FIREBASE_API_KEY";
+if(configReady){
+ try{
+  const app=initializeApp(cfg); auth=getAuth(app); db=getFirestore(app);
+  onAuthStateChanged(auth, async user=>{
+   const title=document.getElementById('accountTitle'), st=document.getElementById('accountStatus');
+   if(user){title.textContent=user.email||'Hesap';st.textContent='Giriş yapıldı. İlerleme eşitlemesi etkin.';status('Hesabın çevrimiçi.');await syncProfile(user);}
+   else{title.textContent='Hesabına giriş yap';st.textContent='İlerlemeni çevrimiçi hesabınla eşitle.';status('Giriş yapılmadı.');}
+  });
+  const ref=doc(db,'polls','son-vagon');
+  voteUnsub=onSnapshot(ref,snap=>{
+   const d=snap.exists()?snap.data():{A:0,B:0};
+   const msg=`A: ${d.A||0} oy · B: ${d.B||0} oy`;
+   ['onlineVoteCount','storyOnlineCounts'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=msg;});
+  },err=>status('Oylama okunamadı: '+err.message));
+ }catch(e){status('Firebase başlatılamadı: '+e.message);}
+}else{status('Firebase yapılandırması henüz eklenmedi. README içindeki Firebase kurulumunu tamamla.');}
+async function syncProfile(user){
+ try{const r=doc(db,'users',user.uid);const s=await getDoc(r);if(!s.exists())await setDoc(r,{email:user.email,createdAt:serverTimestamp(),points:0});}
+ catch(e){status('Profil kaydı yapılamadı: '+e.message);}
+}
+window.hbSignUp=async()=>{if(!auth)return status('Önce Firebase yapılandırmasını ekle.');try{await createUserWithEmailAndPassword(auth,document.getElementById('accountEmail').value.trim(),document.getElementById('accountPassword').value);status('Hesap oluşturuldu.');}catch(e){status('Kayıt hatası: '+e.message);}};
+window.hbSignIn=async()=>{if(!auth)return status('Önce Firebase yapılandırmasını ekle.');try{await signInWithEmailAndPassword(auth,document.getElementById('accountEmail').value.trim(),document.getElementById('accountPassword').value);status('Giriş başarılı.');}catch(e){status('Giriş hatası: '+e.message);}};
+window.hbSignOut=async()=>{if(!auth)return status('Firebase yapılandırması bulunamadı.');try{await signOut(auth);status('Çıkış yapıldı.');}catch(e){status(e.message);}};
+window.hbOnlineVote=async(choice)=>{
+ if(!db||!auth?.currentUser){status('Çevrimiçi oy vermek için giriş yapmalısın.');return false;}
+ try{const r=doc(db,'polls','son-vagon');const s=await getDoc(r);if(!s.exists())await setDoc(r,{A:0,B:0});await updateDoc(r,{[choice]:increment(1)});return true;}
+ catch(e){status('Oy gönderilemedi: '+e.message);return false;}
+};
+</script>
+
+</body></html>

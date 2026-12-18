@@ -1,0 +1,9 @@
+{
+  "name": "HANGİ BİLGİ",
+  "short_name": "Hangi Bilgi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c0f17",
+  "theme_color": "#10131d",
+  "description": "Keşfet, öğren, karar ver ve yarış."
+}
